@@ -1,0 +1,24 @@
+{
+  "name": "localcommander",
+  "version": "0.1.0",
+  "description": "Connect Claude, Codex and Cursor to your paired LocalCommander devices through MCP.",
+  "type": "module",
+  "bin": { "localcommander": "bin/localcommander.js" },
+  "engines": { "node": ">=22.12.0" },
+  "files": ["bin/", "lib/", "README.md", "README.pl.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check bin/localcommander.js && node --test",
+    "verify:pack": "node scripts/verify-pack.mjs",
+    "prepublishOnly": "npm run check && npm run verify:pack"
+  },
+  "dependencies": { "mcp-remote": "0.17.2" },
+  "mcpName": "io.github.Arcix3122/localcommander",
+  "repository": { "type": "git", "url": "git+https://github.com/Arcix3122/localcommander-mcp.git" },
+  "homepage": "https://localcommander.com.pl",
+  "bugs": { "url": "https://github.com/Arcix3122/localcommander-mcp/issues" },
+  "license": "MIT",
+  "author": "Solid Code Apps",
+  "keywords": ["mcp", "localcommander", "claude", "codex", "cursor", "desktop", "automation", "remote"],
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" }
+}

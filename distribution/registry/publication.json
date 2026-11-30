@@ -1,0 +1,141 @@
+{
+  "checkedAt": "2026-11-30T12:52:06.685Z",
+  "publisherVersion": "1.8.21",
+  "publisherArchiveSha256": "3603f3fa94d7abec7ae6d041e5502308ea4d62159979f61cde30ad7e168f223e",
+  "results": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "label": "registry-version",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Arcix3122%2Flocalcommander/versions/0.1.0",
+        "finalUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Arcix3122%2Flocalcommander/versions/0.1.0",
+        "status": 200,
+        "cache": null,
+        "body": {
+          "server": {
+            "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+            "name": "io.github.Arcix3122/localcommander",
+            "description": "AI access to paired Windows PCs. macOS beta. Requires a LocalCommander account and desktop agent.",
+            "title": "LocalCommander",
+            "version": "0.1.0",
+            "websiteUrl": "https://localcommander.com.pl",
+            "remotes": [
+              {
+                "type": "streamable-http",
+                "url": "https://localcommander-public.smartnajeminfo.workers.dev/mcp"
+              }
+            ]
+          },
+          "_meta": {
+            "io.modelcontextprotocol.registry/official": {
+              "status": "active",
+              "statusChangedAt": "2026-11-30T12:51:13.861246Z",
+              "publishedAt": "2026-11-30T12:51:13.861246Z",
+              "updatedAt": "2026-11-30T12:51:13.861246Z",
+              "isLatest": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "label": "registry-search",
+        "url": "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Arcix3122%2Flocalcommander&limit=100",
+        "finalUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.Arcix3122%2Flocalcommander&limit=100",
+        "status": 200,
+        "cache": null,
+        "body": {
+          "servers": [
+            {
+              "server": {
+                "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+                "name": "io.github.Arcix3122/localcommander",
+                "description": "AI access to paired Windows PCs. macOS beta. Requires a LocalCommander account and desktop agent.",
+                "title": "LocalCommander",
+                "version": "0.1.0",
+                "websiteUrl": "https://localcommander.com.pl",
+                "remotes": [
+                  {
+                    "type": "streamable-http",
+                    "url": "https://localcommander-public.smartnajeminfo.workers.dev/mcp"
+                  }
+                ]
+              },
+              "_meta": {
+                "io.modelcontextprotocol.registry/official": {
+                  "status": "active",
+                  "statusChangedAt": "2026-11-30T12:51:13.861246Z",
+                  "publishedAt": "2026-11-30T12:51:13.861246Z",
+                  "updatedAt": "2026-11-30T12:51:13.861246Z",
+                  "isLatest": true
+                }
+              }
+            }
+          ],
+          "metadata": {
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "label": "glama",
+        "url": "https://glama.ai/mcp/connectors?query=localcommander",
+        "finalUrl": "https://glama.ai/mcp/connectors?query=localcommander",
+        "status": 200,
+        "cache": null,
+        "body": {
+          "title": "Remote MCP Servers \u2013 56,800 Connectors for Claude, ChatGPT & Cursor | Glama",
+          "notes": "Query page returned only the query heading and no connector listing. Import not yet confirmed; directory page reported last update 2026-11-30 12:41."
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "label": "smithery",
+        "url": "https://smithery.ai/servers?q=localcommander",
+        "finalUrl": "https://www.smithery.ai/servers?q=localcommander",
+        "status": 200,
+        "cache": null,
+        "body": {
+          "title": "MCPs \u00b7 Smithery",
+          "localCommanderFound": false,
+          "notes": "Read current public directory HTML; no LocalCommander name or URL found. q parameter did not filter 215-server listing."
+        }
+      }
+    }
+  ],
+  "healthCheck": {
+    "endpoint": "https://localcommander-public.smartnajeminfo.workers.dev/mcp",
+    "unauthenticatedInitializeStatus": 401,
+    "protectedResourceMetadataStatus": 200,
+    "authorizationServerMetadataStatus": 200,
+    "pkceMethods": [
+      "S256"
+    ],
+    "note": "No account authorization or device operation was performed."
+  },
+  "catalogRecheck": {
+    "checkedAt": "2026-11-30T12:56:10.927Z",
+    "registryActive": true,
+    "registryExactStatus": 200,
+    "registrySearchCount": 1,
+    "glama": {
+      "url": "https://glama.ai/mcp/connectors?query=localcommander",
+      "status": 200,
+      "directoryReportedUpdate": "2026-11-30 12:55",
+      "localCommanderListingFound": false,
+      "importConfirmed": false
+    },
+    "smithery": {
+      "url": "https://www.smithery.ai/servers?q=localcommander",
+      "status": 200,
+      "localCommanderFound": false
+    }
+  }
+}
