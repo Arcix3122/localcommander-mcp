@@ -89,7 +89,15 @@ Doctor sprawdza dostępność bramki, metadane OAuth, PKCE S256 i oczekiwaną od
 
 `localcommander serve` oraz samo `localcommander` uruchamiają mostek przez przypiętą wersję `mcp-remote`. Standardowe wyjście zawiera wyłącznie protokół MCP, a diagnostyka trafia na standardowe wyjście błędów. Tokeny OAuth przechowuje `mcp-remote` w `~/.mcp-auth` lub w katalogu wskazanym przez `MCP_REMOTE_CONFIG_DIR` — chroń go jak dane logowania.
 
-W repozytorium jest Dockerfile dla **zdalnego łącznika**. Kontener korzysta z urządzenia już połączonego z LocalCommanderem i nie uzyskuje automatycznie dostępu do pulpitu hosta. Pierwsze logowanie wymaga przeglądarki na komputerze z Dockerem, portu callback opublikowanego wyłącznie na localhost oraz zachowania wolumenu z tokenami. Szczegółowa komenda jest w [instrukcji Docker](README.md#docker-remote-connector-only). Repozytorium udostępnia przepis budowania; nie deklaruje publikacji obrazu w zewnętrznym rejestrze.
+W repozytorium jest Dockerfile dla **zdalnego łącznika**. Kontener korzysta z urządzenia już połączonego z LocalCommanderem i nie uzyskuje automatycznie dostępu do pulpitu hosta. Pierwsze logowanie wymaga przeglądarki na komputerze z Dockerem, portu callback opublikowanego wyłącznie na localhost oraz zachowania wolumenu z tokenami. Szczegółowa komenda jest w [instrukcji Docker](README.md#docker-remote-connector-only). Przepis lokalnego budowania pozostaje dostępny.
+
+Publiczny [obraz GHCR](https://github.com/users/Arcix3122/packages/container/package/localcommander-mcp) powstaje z wydania `v0.1.0`:
+
+```sh
+docker pull ghcr.io/arcix3122/localcommander-mcp:0.1.0
+```
+
+[Pipeline publikacji](https://github.com/Arcix3122/localcommander-mcp/actions/runs/46432964433) potwierdził pobranie po digest i kontrole wersji, użytkownika bez uprawnień root, licencji i zależności transportu. [Niezależny dowód](distribution/evidence/ghcr-0.1.0.json) potwierdza anonimowy dostęp do manifestu z tym samym digestem. Polecenie uruchomienia z lokalnym callbackiem OAuth i wolumenem tokenów jest w instrukcji Docker powyżej.
 
 ## Kod i weryfikacja
 

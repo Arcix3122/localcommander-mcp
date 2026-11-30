@@ -1,0 +1,26 @@
+{
+  "image": "ghcr.io/arcix3122/localcommander-mcp:0.1.0",
+  "testedAt": "2026-11-30T13:55:15.333560+00:00",
+  "authentication": "Anonymous GHCR token flow; no personal token, stored browser session or Docker config used.",
+  "expectedDigest": "sha256:e1fa165a1004b41e3085f3afc26073a0fbd2d3f7254b9f3b2b11a5d0c1964151",
+  "sourceCommit": "fe1acad37234b7b34e80cd0b99a515c75096b702",
+  "workflowRun": "https://github.com/Arcix3122/localcommander-mcp/actions/runs/46432964433",
+  "anonymousTokenStatus": 200,
+  "anonymousManifestStatus": 200,
+  "registryDigest": "sha256:e1fa165a1004b41e3085f3afc26073a0fbd2d3f7254b9f3b2b11a5d0c1964151",
+  "computedDigest": "sha256:e1fa165a1004b41e3085f3afc26073a0fbd2d3f7254b9f3b2b11a5d0c1964151",
+  "mediaType": "application/vnd.oci.image.index.v1+json",
+  "pass": true,
+  "packagePage": "https://github.com/users/Arcix3122/packages/container/package/localcommander-mcp",
+  "visibilityReportedByGitHub": "public",
+  "containerChecksInWorkflow": [
+    "authenticated pull by immutable digest",
+    "version 0.1.0",
+    "non-root user",
+    "license present",
+    "auth directory writable",
+    "mcp-remote transport resolvable",
+    "source revision label equals release commit"
+  ],
+  "visibilityMutationPerformed": false
+}

@@ -135,17 +135,23 @@ If setup succeeds but no device appears:
 The included image runs the stdio-to-HTTPS bridge. It connects to an already paired LocalCommander device; it does not gain access to the host desktop by running in a container.
 
 ```sh
-docker build -t localcommander-mcp:0.1.0 .
+docker pull ghcr.io/arcix3122/localcommander-mcp:0.1.0
 docker volume create localcommander-mcp-auth
 docker run --rm --init -i \
   -p 127.0.0.1:9696:9696 \
   -v localcommander-mcp-auth:/home/node/.mcp-auth \
-  localcommander-mcp:0.1.0
+  ghcr.io/arcix3122/localcommander-mcp:0.1.0
 ```
 
 Use this `docker run` invocation as the MCP client's stdio command. Do not add `-t`: a pseudo-terminal can corrupt the protocol stream. On first sign-in, open the authorization URL from stderr in a browser **on the same machine as Docker**. The callback port is published only on host loopback. The container listens on `0.0.0.0` internally to make that published callback reachable. Keep the authentication volume between runs. This flow requires a host browser; it is not unattended server authentication.
 
-This repository provides the Docker build recipe. It does not claim that an image is published to Docker Hub or GHCR.
+The public [GHCR image](https://github.com/users/Arcix3122/packages/container/package/localcommander-mcp) is built from release `v0.1.0`. The [publishing run](https://github.com/Arcix3122/localcommander-mcp/actions/runs/46432964433) verified an authenticated pull by digest, version, non-root user, license and transport dependency. [Separate evidence](distribution/evidence/ghcr-0.1.0.json) confirms anonymous manifest access with the same digest.
+
+The local build recipe remains available:
+
+```sh
+docker build -t localcommander-mcp:0.1.0 .
+```
 
 ## Development and release
 
