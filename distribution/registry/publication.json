@@ -89,7 +89,7 @@
         "status": 200,
         "cache": null,
         "body": {
-          "title": "Remote MCP Servers \u2013 56,800 Connectors for Claude, ChatGPT & Cursor | Glama",
+          "title": "Remote MCP Servers – 56,800 Connectors for Claude, ChatGPT & Cursor | Glama",
           "notes": "Query page returned only the query heading and no connector listing. Import not yet confirmed; directory page reported last update 2026-11-30 12:41."
         }
       }
@@ -103,7 +103,7 @@
         "status": 200,
         "cache": null,
         "body": {
-          "title": "MCPs \u00b7 Smithery",
+          "title": "MCPs · Smithery",
           "localCommanderFound": false,
           "notes": "Read current public directory HTML; no LocalCommander name or URL found. q parameter did not filter 215-server listing."
         }
@@ -137,5 +137,17 @@
       "status": 200,
       "localCommanderFound": false
     }
+  },
+  "glamaImportConfirmed": {
+    "recordedAt": "2026-11-30T13:29:01Z",
+    "searchUrl": "https://glama.ai/mcp/connectors?query=localcommander",
+    "searchStatus": 200,
+    "listingUrl": "https://glama.ai/mcp/connectors/io.github.Arcix3122/localcommander",
+    "listingStatus": 200,
+    "title": "LocalCommander - MCP Connector | Glama",
+    "registryNamePresent": true,
+    "hostedEndpointPresent": true,
+    "manualSubmissionPerformed": false,
+    "authenticatedDeviceTestPerformed": false
   }
 }

@@ -46,11 +46,16 @@ their own checksums; do not reuse this checksum for another release.
 
 ### Glama
 
-Glama documents hourly synchronization of Streamable HTTP entries from the
-official MCP Registry. No duplicate manual submission was made. A follow-up check
-at `2026-11-30T12:56:10Z` still found no LocalCommander connector result, although
-the directory page reported its last update at `2026-11-30 12:55`. The import is
-not confirmed; do not describe Glama publication as completed.
+Glama imported the entry from the official MCP Registry. No duplicate manual
+submission was made. A follow-up check on 2026-11-30 confirmed that the search
+results link to a public LocalCommander connector page. The page returned HTTP
+200 and contained the expected registry name and hosted MCP endpoint.
+
+- Published listing: <https://glama.ai/mcp/connectors/io.github.Arcix3122/localcommander>
+- Readback evidence: `publication.json` → `glamaImportConfirmed`
+
+This confirms directory visibility, not a Glama interoperability certification
+or an authenticated device test.
 
 - Query: <https://glama.ai/mcp/connectors?query=localcommander>
 - Official submission and ownership documentation: <https://glama.ai/mcp/faq>
