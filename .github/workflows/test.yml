@@ -30,6 +30,7 @@ jobs:
         run: docker build --tag localcommander-mcp:test .
       - name: Check container entrypoint
         run: |
-          test "$(docker run --rm localcommander-mcp:test --version)" = "0.1.0"
-          docker run --rm localcommander-mcp:test config --client cursor
+          test "$(docker run --rm --network none localcommander-mcp:test --version)" = "0.1.0"
+          docker run --rm --network none localcommander-mcp:test config --client cursor
+          docker run --rm --network none --entrypoint node localcommander-mcp:test -e 'if(process.getuid()===0)process.exit(1);require("node:fs").writeFileSync("/home/node/.mcp-auth/ci-check","ok");require.resolve("mcp-remote/dist/proxy.js");require("node:fs").accessSync("/app/LICENSE")'
           docker run --rm localcommander-mcp:test doctor --json

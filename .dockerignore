@@ -2,6 +2,7 @@
 !Dockerfile
 !package.json
 !package-lock.json
+!LICENSE
 !bin/
 !bin/**
 !lib/
