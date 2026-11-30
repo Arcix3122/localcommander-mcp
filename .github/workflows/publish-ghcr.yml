@@ -1,0 +1,90 @@
+name: Stage GHCR 0.1.0
+run-name: Stage LocalCommander 0.1.0 (public visibility pending)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ghcr-localcommander-0.1.0
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Arcix3122/localcommander-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    env:
+      SOURCE_SHA: fe1acad37234b7b34e80cd0b99a515c75096b702
+      IMAGE: ghcr.io/arcix3122/localcommander-mcp:0.1.0
+      IMAGE_REPOSITORY: ghcr.io/arcix3122/localcommander-mcp
+    steps:
+      - name: Check out the released source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/tags/v0.1.0
+          persist-credentials: false
+
+      - name: Verify the exact release commit and package version
+        run: |
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          test "$(node -p 'require("./package.json").version')" = "0.1.0"
+
+      - name: Build the tested release Dockerfile
+        run: |
+          docker build --tag "$IMAGE" \
+            --label "org.opencontainers.image.revision=$SOURCE_SHA" \
+            --label "org.opencontainers.image.version=0.1.0" .
+
+      - name: Authenticate with the job token
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+
+      - name: Push, pull by digest and verify the container
+        id: publish
+        run: |
+          docker push "$IMAGE"
+          image_digest_ref="$(docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE")"
+          test "${image_digest_ref%@*}" = "$IMAGE_REPOSITORY"
+          image_digest="${image_digest_ref#*@}"
+          [[ "$image_digest" =~ ^sha256:[0-9a-f]{64}$ ]]
+          docker image rm "$IMAGE"
+          docker pull "$image_digest_ref"
+          test "$(docker run --rm --network none "$image_digest_ref" --version)" = "0.1.0"
+          docker run --rm --network none --entrypoint node "$image_digest_ref" -e 'if(process.getuid()===0)process.exit(1);require("node:fs").accessSync("/app/LICENSE");require("node:fs").writeFileSync("/home/node/.mcp-auth/ci-check","ok");require.resolve("mcp-remote/dist/proxy.js")'
+          test "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image_digest_ref")" = "$SOURCE_SHA"
+          printf 'image=%s\ndigest=%s\n' "$image_digest_ref" "$image_digest" >> "$GITHUB_OUTPUT"
+          {
+            echo '## Verified GHCR staging image'
+            echo
+            echo "Image: $image_digest_ref"
+            echo "Source: $SOURCE_SHA (v0.1.0)"
+            echo 'Authenticated pull, version, non-root user, license, auth-directory write and transport dependency checks passed.'
+            echo
+            echo 'Public registry publication is pending package visibility. No anonymous pull is claimed.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record package visibility and its canonical page
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api users/Arcix3122/packages/container/localcommander-mcp \
+            --jq '{name, visibility, html_url, repository: .repository.full_name}' \
+            | tee "$RUNNER_TEMP/localcommander-ghcr-package.json"
+          {
+            echo
+            echo '### Package metadata'
+            echo '\`\`\`json'
+            cat "$RUNNER_TEMP/localcommander-ghcr-package.json"
+            echo '\`\`\`'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Clear registry credentials from the runner
+        if: always()
+        run: docker logout ghcr.io
