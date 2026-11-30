@@ -30,6 +30,17 @@ localcommander doctor
 
 After setup, sign in to **the same LocalCommander account** that owns the paired device. Ask your AI to list LocalCommander devices as a first check. A configuration saved successfully does not prove that the device is connected.
 
+### Homebrew on macOS and Linux
+
+The project's public Homebrew tap installs the client and its Node dependency:
+
+```sh
+brew install arcix3122/localcommander/localcommander
+localcommander setup
+```
+
+The formula installs the versioned GitHub release with a checksummed dependency lockfile. Installation, CLI/configuration tests, strict online audit and style checks passed on macOS arm64 and Linux x86_64. See the [tap and verification record](https://github.com/Arcix3122/homebrew-localcommander). These checks do not include signing into your LocalCommander account or executing device tools.
+
 ### Pick a client
 
 | Client | Setup command after installation | What setup does | Finish connection |

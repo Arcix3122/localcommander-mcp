@@ -28,6 +28,19 @@ localcommander setup
 localcommander doctor
 ```
 
+### Homebrew na macOS i Linux
+
+Publiczny tap projektu instaluje klienta wraz z wymaganą wersją Node:
+
+```sh
+brew install arcix3122/localcommander/localcommander
+localcommander setup
+```
+
+Formuła korzysta z konkretnego wydania GitHub i pliku blokującego wersje zależności; oba pliki mają sprawdzane sumy kontrolne. Instalacja, testy CLI i konfiguracji, ścisły audyt online oraz kontrola stylu przeszły na macOS arm64 i Linux x86_64. [Repozytorium tapu i wyniki weryfikacji](https://github.com/Arcix3122/homebrew-localcommander). Te kontrole nie obejmują logowania na konto ani wykonywania narzędzi urządzenia.
+
+### Wybierz klienta AI
+
 | Klient | Polecenie po instalacji | Co następuje dalej |
 | --- | --- | --- |
 | Claude Desktop | `localcommander setup --client claude-desktop` | Konfiguracja mostka stdio; zamknij i otwórz Claude, następnie zaloguj się w przeglądarce |
